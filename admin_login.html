@@ -28,18 +28,17 @@
             font-family: Arial, sans-serif;
 
             background:
-                linear-gradient(
-                    135deg,
-                    #eef4ff,
-                    #ffffff
-                );
+                radial-gradient(ellipse at 8% 12%, #f4d8ec 0%, transparent 52%),
+                radial-gradient(ellipse at 95% 2%, #b9def1 0%, transparent 58%),
+                radial-gradient(ellipse at 86% 100%, #edc5e3 0%, transparent 55%),
+                linear-gradient(130deg, #d1c6e4, #e5e3f7 53%, #c2cde9);
         }
 
         .login-box {
             width: 92%;
             max-width: 430px;
 
-            background: #ffffff;
+            background: #dce9f4;
 
             padding: 32px;
 
@@ -56,6 +55,7 @@
             height: 85px;
 
             object-fit: contain;
+            clip-path: circle(47% at 50% 50%);
 
             margin: 0 auto 15px;
         }
