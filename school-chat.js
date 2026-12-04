@@ -95,6 +95,9 @@
 
     function getReply(question) {
         const text = normalize(question);
+        if (/^(?:hi+|he+y+|he+l+o+|namast[eé]+|namaskar|नमस्ते|नमस्कार)(?:\s+rb)?$/iu.test(text)) {
+            return 'नमस्ते! मैं RB हूँ। बताइए, विद्यालय के बारे में आप क्या जानना चाहते हैं?';
+        }
         const identity = text.replace(/([a-z])\1+/g, '$1');
         if (/^(?:name|nam|parichay|नाम|परिचय)$/u.test(identity)
             || /\b(?:apna|apka|tumhara|tumara|tera)\s+(?:name|nam|parichay)\b/u.test(identity)
