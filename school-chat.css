@@ -44,6 +44,26 @@
 .school-whatsapp:hover { background: #096a40; }
 .school-whatsapp:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
+@media (prefers-reduced-motion: no-preference) {
+    .school-whatsapp { animation: school-launcher-float 3s ease-in-out infinite; }
+    .school-chat-prompt,
+    #school-chat-open { animation: school-chat-pulse 3s ease-in-out infinite; }
+    .school-whatsapp:hover,
+    .school-whatsapp:focus-visible,
+    .school-chat-launcher:has(.school-chat-prompt:hover, #school-chat-open:hover, .school-chat-prompt:focus-within, #school-chat-open:focus-visible)
+        :is(.school-chat-prompt, #school-chat-open) { animation-play-state: paused; }
+}
+
+@keyframes school-launcher-float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-5px) scale(1.08); }
+}
+
+@keyframes school-chat-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+}
+
 .school-chat-typing { display: inline-flex; gap: 4px; align-items: center; min-height: 32px; }
 .school-chat-typing span { width: 6px; height: 6px; border-radius: 50%; background: #48678f; animation: school-chat-dot .8s ease-in-out infinite alternate; }
 .school-chat-typing span:nth-child(2) { animation-delay: .14s; }
