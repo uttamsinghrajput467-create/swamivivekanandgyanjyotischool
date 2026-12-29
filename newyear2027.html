@@ -1,0 +1,1284 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Year 2027 | SV Gyan Jyoti School</title>
+    <link rel="icon" href="LOGO.jpeg">
+
+    <style>
+
+        /* ================= GENERAL DESIGN ================= */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(
+                ellipse at top, #253e78, #08132c 70%
+            );
+            color: white;
+            font: 16px system-ui, sans-serif;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        main {
+            width: 100%;
+            max-width: 680px;
+            margin: auto;
+            padding: 25px 16px;
+            flex: 1;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        h1 {
+            font-size: clamp(48px, 10vw, 85px);
+            color: #ffdc83;
+            margin: 10px 0;
+            text-shadow: 0 0 30px #e9ac4855;
+        }
+
+        h2 {
+            color: #ffe3a3;
+        }
+
+        button {
+            border: 0;
+            border-radius: 30px;
+            padding: 14px 24px;
+            background: linear-gradient(
+                120deg, #ffe8a3, #e6ac42
+            );
+            color: #17233c;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 6px;
+            font-size: 16px;
+        }
+
+        input {
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid #aaa;
+            width: 90%;
+            max-width: 350px;
+            font-size: 16px;
+        }
+
+        .panel {
+            border: 1px solid #ffffff35;
+            background: #ffffff0b;
+            border-radius: 24px;
+            padding: 22px;
+            backdrop-filter: blur(5px);
+        }
+
+        .muted {
+            color: #b9c8e5;
+            font-size: 13px;
+        }
+
+        /* ================= SCHOOL HEADER ================= */
+
+        #schoolLogo {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            border-radius: 50%;
+            display: block;
+            margin: 0 auto 14px;
+            box-shadow: 0 0 30px #ffd36b55;
+        }
+
+        main > strong,
+        .schoolname {
+            display: block;
+            font-family: Arial, sans-serif;
+            font-weight: 900;
+            font-size: clamp(19px, 4.5vw, 29px);
+            letter-spacing: .5px;
+            line-height: 1.2;
+            text-shadow: 0 2px 5px #0008;
+        }
+
+        .school-hindi {
+            font-size: clamp(17px, 3.7vw, 23px);
+            font-weight: 800;
+            color: white;
+            line-height: 1.45;
+            margin: 5px 0 0;
+        }
+
+        .school-location {
+            font-size: 14px;
+            color: #d2def5;
+            margin: 3px 0 20px;
+            line-height: 1.4;
+        }
+
+        /* ================= WELCOME SCREEN ================= */
+
+        #count {
+            font-variant-numeric: tabular-nums;
+            color: #ffe4a2;
+        }
+
+        #person {
+            font-weight: 800;
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        #nameError {
+            color: #ffb6a9;
+        }
+
+        /* ================= GAME INSTRUCTIONS ================= */
+
+        #instructions ul {
+            text-align: left;
+            max-width: 490px;
+            margin: 20px auto;
+            padding-left: 26px;
+            line-height: 1.65;
+        }
+
+        #instructions li {
+            padding: 5px 0;
+            color: white;
+        }
+
+        #instructions h2 {
+            font-size: clamp(25px, 6vw, 38px);
+            margin: 12px 0;
+        }
+
+        #instructions h3 {
+            color: #ffd66e;
+            border: 1.5px solid #e9bd55;
+            border-radius: 12px;
+            padding: 12px 16px;
+            max-width: 490px;
+            margin: 18px auto;
+        }
+
+        .ruleintro {
+            color: white;
+            font-weight: 700;
+        }
+
+        .play-button {
+            background: #16834d;
+            color: white;
+            border: 1px solid #39ac70;
+        }
+
+        .back-button {
+            background: #344563;
+            color: white;
+        }
+
+        .play-highlight {
+            color: #4ade80;
+            font-weight: 700;
+        }
+
+        .timer-note {
+            color: white;
+            font-size: 13px;
+        }
+
+        /* ================= GAME SCREEN ================= */
+
+        #arena {
+            height: 320px;
+            position: relative;
+            overflow: hidden;
+            background: #050e24;
+            border-radius: 18px;
+            touch-action: manipulation;
+        }
+
+        .star {
+            position: absolute;
+            background: none;
+            font-size: 36px;
+            padding: 0;
+            margin: 0;
+            width: 55px;
+            height: 55px;
+            filter: drop-shadow(0 0 10px gold);
+        }
+
+        /* ================= CELEBRATION EFFECT ================= */
+
+        #fx {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* ================= CERTIFICATE ================= */
+
+        .awardcard {
+            position: relative;
+            overflow: hidden;
+            padding: 25px 12px;
+            border: 3px double #e9c16b;
+            border-radius: 18px;
+            background: radial-gradient(
+                ellipse at 50% 35%, #304b85, #09152f 75%
+            );
+            box-shadow: inset 0 0 45px #0008,
+                        0 8px 30px #0005;
+        }
+
+        .awardcard::before {
+            content: "✦ ✧ ✦ ✧ ✦";
+            position: absolute;
+            top: 12px;
+            left: 0;
+            right: 0;
+            color: #e8c46f55;
+            letter-spacing: 24px;
+            pointer-events: none;
+        }
+
+        .awardcard img {
+            width: 86px;
+            height: 86px;
+            object-fit: contain;
+            border-radius: 50%;
+            margin: 8px auto;
+        }
+
+        .awardcard .schoolname {
+            font-size: clamp(18px, 4vw, 25px);
+        }
+
+        .awardcard .school-location {
+            margin-bottom: 8px;
+        }
+
+        .ribbon {
+            margin: 18px auto 10px;
+            color: #f4d48a;
+            letter-spacing: 2px;
+            font-size: 11px;
+        }
+
+        #medal {
+            font-size: 52px;
+        }
+
+        .congrats {
+            font-family: Georgia, serif;
+            font-style: italic;
+            font-size: clamp(30px, 7vw, 48px);
+            color: #ffe4a2;
+        }
+
+        #award {
+            margin: 8px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        #stars {
+            color: #ffd66e;
+            letter-spacing: 3px;
+            font-size: 20px;
+        }
+
+        .recipient {
+            font-family: Georgia, serif;
+            font-weight: 900;
+            font-size: clamp(30px, 7vw, 48px);
+            color: #ffe4a0;
+            overflow-wrap: anywhere;
+            text-shadow: 0 2px 5px #0008;
+            margin: 12px auto;
+            padding: 8px 0;
+            border-top: 1px solid #e9c16b66;
+            border-bottom: 1px solid #e9c16b66;
+        }
+
+        .year {
+            font-size: clamp(70px, 15vw, 120px);
+            font-weight: 900;
+            line-height: 1;
+            background: linear-gradient(
+                #fff3c4, #e6a83a, #fff0a9
+            );
+            color: transparent;
+            background-clip: text;
+            -webkit-background-clip: text;
+        }
+
+        .wish {
+            letter-spacing: 5px;
+            color: #ffe5a0;
+            font-weight: 700;
+        }
+
+        .awardcard p {
+            font-size: 14px;
+        }
+
+        /* ================= CERTIFICATE BUTTONS ================= */
+
+        .downloadDock {
+            position: fixed;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: max-content;
+            max-width: calc(100vw - 20px);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            padding: 7px;
+            border: 1px solid #e9c16b55;
+            box-shadow: 0 5px 24px #0008;
+            z-index: 100;
+            background: #101e3b;
+            border-radius: 15px;
+        }
+
+        .downloadDock button {
+            padding: 12px 17px;
+            font-size: 15px;
+            min-height: 44px;
+            margin: 0;
+        }
+
+        #downloadStatus {
+            flex-basis: 100%;
+            font-size: 11px;
+        }
+
+        #downloadStatus:empty {
+            display: none;
+        }
+
+        /* Result screen par toolbar ke liye space */
+
+        body.result-visible {
+            padding-bottom: 120px;
+        }
+
+        /* ================= BACK TO WEBSITE ================= */
+
+        .website-footer {
+            width: 100%;
+            text-align: center;
+            padding: 15px 10px 30px;
+            margin-top: auto;
+        }
+
+        .website-back {
+            display: inline-block;
+            position: static;
+            background: #ffdc83;
+            color: #0b1938;
+            padding: 12px 22px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: bold;
+            text-decoration: none;
+            box-shadow: 0 4px 15px #0005;
+            transition: .2s;
+        }
+
+        .website-back:hover {
+            background: #fff0bd;
+        }
+
+        /* ================= MOBILE DESIGN ================= */
+
+        @media (max-width: 420px) {
+
+            .panel {
+                padding: 15px;
+            }
+
+            .downloadDock button {
+                font-size: 13px;
+                padding: 10px 12px;
+            }
+
+            body.result-visible {
+                padding-bottom: 165px;
+            }
+
+        }
+
+        /* CERTIFICATE BUTTONS INSIDE EXISTING BORDER */
+
+.downloadDock {
+    position: static !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 100%;
+    margin: 20px auto 0;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+body.result-visible {
+    padding-bottom: 0 !important;
+}
+
+.website-footer {
+    order: 10;
+}
+
+    </style>
+</head>
+
+<body>
+
+    <canvas id="fx"></canvas>
+
+    <main>
+
+        <!-- ================= SCHOOL HEADER ================= -->
+
+        <img id="schoolLogo"
+             src="LOGO.jpeg"
+             alt="School Logo">
+
+        <strong>
+            SWAMI VIVEKANAND GYAN JYOTI SCHOOL
+        </strong>
+
+        <div class="school-hindi">
+            स्वामी विवेकानन्द ज्ञान ज्योति स्कूल
+        </div>
+
+        <div class="school-location">
+            Kataeechhawar, Banafa, Mau (U.P)
+        </div>
+
+        <!-- ================= WELCOME SCREEN ================= -->
+
+        <section id="welcome" class="panel">
+
+            <div>✦ A NEW BEGINNING ✦</div>
+
+            <h2>Happy New Year</h2>
+
+            <h1>2027</h1>
+
+            <p>नववर्ष की हार्दिक शुभकामनाएँ!</p>
+
+            <p id="count"></p>
+
+            <p>
+                Catch 10 stars and unlock your
+                special New Year greeting!
+            </p>
+
+            <form id="entryForm" novalidate>
+
+                <label for="person"
+                       style="display:block;
+                              font-weight:800;
+                              color:#ffe4a0;">
+                    👤 Enter your name / अपना नाम
+                </label>
+
+                <input id="person"
+                       autocomplete="given-name"
+                       maxlength="40"
+                       required
+                       placeholder="Your name / आपका नाम">
+
+                <p id="nameError" role="alert" hidden>
+                    Please enter your name.
+                </p>
+
+                <div>
+                    <button type="button" id="unlockButton">
+                        🎁 Unlock Your Surprise
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- ================= INSTRUCTIONS ================= -->
+
+        <section id="instructions" class="panel" hidden>
+
+            <div class="ruleintro">
+                ✦ नववर्ष के शुभ अवसर पर विद्यालय द्वारा
+                एक विशेष ऑनलाइन मनोरंजक प्रतियोगिता का आयोजन। ✦
+            </div>
+
+            <h2>🌟 Catch the Stars 🌟</h2>
+
+            <p id="playerWelcome"></p>
+
+            <h3>खेलने के नियम एवं निर्देश</h3>
+
+            <ul>
+
+                <li>
+                    आपको खेलने के लिए 20 सेकंड का समय मिलेगा।
+                </li>
+
+                <li>
+                    स्क्रीन पर चलते हुए सुनहरे सितारों पर क्लिक करें।
+                </li>
+
+                <li>
+                    10 सितारे एकत्रित करके नववर्ष चैंपियन बनें।
+                </li>
+
+                <li>
+                    आपकी उपलब्धि एकत्रित सितारों की संख्या पर निर्भर करेगी।
+                </li>
+
+                <li>
+                    प्रमाणपत्र पाने के लिए खेल पूरा करें।
+                    बीच में खेल छोड़ने पर प्रमाणपत्र नहीं मिलेगा।
+                </li>
+
+                <li>
+                    अपना प्रदर्शन बेहतर बनाने के लिए दोबारा खेल सकते हैं।
+                </li>
+
+            </ul>
+
+            <button type="button"
+                    class="play-button"
+                    onclick="beginGame()">
+                ▶ Play
+            </button>
+
+            <button type="button"
+                    class="back-button"
+                    onclick="home()">
+                ← Back
+            </button>
+
+            <p class="timer-note">
+
+                <span class="play-highlight">Play</span>
+                बटन दबाने के बाद ही समय शुरू होगा।
+
+            </p>
+
+        </section>
+
+        <!-- ================= GAME SCREEN ================= -->
+
+        <section id="game" class="panel" hidden>
+
+            <h2>Catch the Stars</h2>
+
+            <p>
+                Score: <b id="score">0</b>/10
+                &nbsp; ⏱ <b id="time">20</b>s
+            </p>
+
+            <div id="arena"></div>
+
+            <button onclick="home()">
+                Exit Game
+            </button>
+
+        </section>
+
+        <!-- ================= RESULT SCREEN ================= -->
+
+        <section id="result" class="panel" hidden>
+
+            <div class="awardcard">
+
+                <img id="resultLogo" alt="School Logo">
+
+                <div class="schoolname">
+                    SWAMI VIVEKANAND GYAN JYOTI SCHOOL
+                </div>
+
+                <div class="school-hindi">
+                    स्वामी विवेकानन्द ज्ञान ज्योति स्कूल
+                </div>
+
+                <div class="school-location">
+                    Kataeechhawar, Banafa, Mau (U.P)
+                </div>
+
+                <div class="ribbon">
+                    ✦ NEW YEAR CELEBRATION ✦
+                </div>
+
+                <div id="medal"></div>
+
+                <div class="congrats" id="resultHeading">
+                    Congratulations!
+                </div>
+
+                <h2 id="award"></h2>
+
+                <div id="stars"></div>
+
+                <p id="points"></p>
+
+                <div class="recipient" id="recipient"></div>
+
+                <div class="year">2027</div>
+
+                <div class="wish">HAPPY NEW YEAR</div>
+
+                <p>
+                    हर नई कोशिश एक नई सफलता की शुरुआत है।
+                    <br>
+                    नववर्ष की हार्दिक शुभकामनाएँ!
+                </p>
+
+            </div>
+
+        </section>
+
+        <p class="muted">
+            A New Year. A New Dream. A New Beginning.
+        </p>
+
+    </main>
+
+    <!-- ================= BACK TO WEBSITE ================= -->
+
+    <footer class="website-footer">
+
+        <a href="./school.html" class="website-back">
+            ← Back to Website
+        </a>
+
+    </footer>
+
+    <!-- ================= DOWNLOAD TOOLBAR ================= -->
+
+    <div id="downloadDock" class="downloadDock" hidden>
+
+        <button type="button" id="downloadCertificate">
+            ⬇ Download
+        </button>
+
+        <button type="button" onclick="shareGreeting()">
+            ↗ Share
+        </button>
+
+        <button type="button" onclick="openInstructions()">
+            ↻ Play Again
+        </button>
+
+        <button type="button" onclick="home()">
+            ⌂ Home
+        </button>
+
+        <div id="downloadStatus" role="status"></div>
+
+    </div>
+
+    <script>
+
+        /* ================= GAME VARIABLES ================= */
+
+        const $ = id => document.getElementById(id);
+
+        let score = 0;
+        let left = 20;
+        let timer;
+        let move;
+        let active = false;
+        let completed = false;
+
+        /* ================= SCREEN MANAGEMENT ================= */
+
+        function show(id) {
+
+            const screens = [
+                "welcome",
+                "instructions",
+                "game",
+                "result"
+            ];
+
+            screens.forEach(screen => {
+                $(screen).hidden = screen !== id;
+            });
+
+            $("downloadDock").hidden = id !== "result";
+
+            document.body.classList.toggle(
+                "result-visible",
+                id === "result"
+            );
+
+        }
+
+        function home() {
+
+            clearInterval(timer);
+            clearInterval(move);
+
+            active = false;
+            completed = false;
+
+            show("welcome");
+
+            window.scrollTo(0, 0);
+
+        }
+
+        /* ================= NAME VALIDATION ================= */
+
+        function checkName() {
+
+            const name = $("person").value.trim();
+
+            $("nameError").hidden = Boolean(name);
+
+            if (!name) {
+                $("person").focus();
+                return false;
+            }
+
+            return true;
+
+        }
+
+        /* ================= INSTRUCTIONS ================= */
+
+        function openInstructions() {
+
+            if (active || !checkName()) return;
+
+            completed = false;
+
+            $("playerWelcome").textContent =
+                "Ready, " + $("person").value.trim() + "?";
+
+            show("instructions");
+
+            window.scrollTo(0, 0);
+
+        }
+
+        /* ================= START GAME ================= */
+
+        function beginGame() {
+
+            if (
+                active ||
+                !checkName() ||
+                $("instructions").hidden
+            ) return;
+
+            clearInterval(timer);
+            clearInterval(move);
+
+            score = 0;
+            left = 20;
+            completed = false;
+            active = true;
+
+            show("game");
+
+            $("score").textContent = 0;
+            $("time").textContent = 20;
+
+            $("game").scrollIntoView({
+                block: "start"
+            });
+
+            spawn();
+
+            move = setInterval(spawn, 950);
+
+            timer = setInterval(() => {
+
+                left--;
+
+                $("time").textContent = left;
+
+                if (left <= 0) {
+                    finish();
+                }
+
+            }, 1000);
+
+        }
+
+        /* ================= STAR GENERATION ================= */
+
+        function spawn() {
+
+            if (!active) return;
+
+            const arena = $("arena");
+
+            arena.innerHTML = "";
+
+            const star = document.createElement("button");
+
+            star.className = "star";
+            star.textContent = "⭐";
+
+            star.setAttribute("aria-label", "Catch star");
+
+            star.style.left =
+                Math.random() *
+                Math.max(0, arena.clientWidth - 55) + "px";
+
+            star.style.top =
+                Math.random() *
+                Math.max(0, arena.clientHeight - 55) + "px";
+
+            star.onclick = function () {
+
+                if (!active) return;
+
+                score++;
+
+                $("score").textContent = score;
+
+                if (score >= 10) {
+                    finish();
+                } else {
+                    spawn();
+                }
+
+            };
+
+            arena.appendChild(star);
+
+        }
+
+        /* ================= GAME RESULT ================= */
+
+        function finish() {
+
+            if (!active || (score < 10 && left > 0)) {
+                return;
+            }
+
+            completed = true;
+            active = false;
+
+            clearInterval(timer);
+            clearInterval(move);
+
+            $("recipient").textContent =
+                $("person").value.trim();
+
+            show("result");
+
+            $("medal").hidden = score === 0;
+
+            $("stars").textContent =
+                "★".repeat(score) +
+                "☆".repeat(10 - score);
+
+            if (score === 10) {
+
+                $("medal").textContent = "🏆";
+                $("award").textContent = "New Year Champion";
+
+            } else if (score >= 7) {
+
+                $("medal").textContent = "🥇";
+                $("award").textContent = "Super Star";
+
+            } else if (score >= 4) {
+
+                $("medal").textContent = "🥈";
+                $("award").textContent = "Rising Star";
+
+            } else if (score >= 1) {
+
+                $("medal").textContent = "🌟";
+                $("award").textContent = "Little Star";
+
+            } else {
+
+                $("medal").textContent = "";
+                $("award").textContent = "New Year Wishes";
+
+            }
+
+            if (score === 0) {
+
+                $("resultHeading").textContent = "Keep Trying!";
+
+                $("points").textContent =
+                    "You collected 0 stars. Try again!";
+
+            } else {
+
+                $("resultHeading").textContent =
+                    "Congratulations!";
+
+                $("points").textContent =
+                    `Congratulations! You collected ${score} stars.`;
+
+            }
+
+            $("downloadStatus").textContent = "";
+
+            $("result").scrollIntoView({
+                block: "start"
+            });
+
+        }
+
+        /* ================= CERTIFICATE GENERATION ================= */
+
+        function card() {
+
+            if (!completed) return null;
+
+            const canvas = document.createElement("canvas");
+
+            canvas.width = 1080;
+            canvas.height = 1080;
+
+            const ctx = canvas.getContext("2d");
+
+            const gradient = ctx.createRadialGradient(
+                540, 400, 30, 540, 540, 750
+            );
+
+            gradient.addColorStop(0, "#344f87");
+            gradient.addColorStop(1, "#07132d");
+
+            ctx.fillStyle = gradient;
+
+            ctx.fillRect(0, 0, 1080, 1080);
+
+            for (let i = 0; i < 100; i++) {
+
+                const x = (i * 137 + 19) % 1080;
+                const y = (i * 83 + 31) % 1080;
+
+                ctx.fillStyle =
+                    i % 2 ? "#e9c16b66" : "#ffffff44";
+
+                ctx.fillRect(x, y, 3 + i % 5, 3 + i % 5);
+
+            }
+
+            ctx.strokeStyle = "#f4cf77";
+            ctx.lineWidth = 4;
+            ctx.strokeRect(28, 28, 1024, 1024);
+
+            ctx.lineWidth = 1;
+            ctx.strokeRect(43, 43, 994, 994);
+
+            ctx.save();
+
+            ctx.beginPath();
+
+            ctx.arc(540, 135, 78, 0, Math.PI * 2);
+
+            ctx.clip();
+
+            ctx.drawImage(
+                $("schoolLogo"), 462, 57, 156, 156
+            );
+
+            ctx.restore();
+
+            ctx.textAlign = "center";
+
+            function text(
+                value, y, size, color = "#fff",
+                font = "sans-serif"
+            ) {
+
+                ctx.font = `bold ${size}px ${font}`;
+                ctx.fillStyle = color;
+                ctx.fillText(value, 540, y, 960);
+
+            }
+
+            text(
+                "SWAMI VIVEKANAND GYAN JYOTI SCHOOL",
+                250, 42
+            );
+
+            text(
+                "स्वामी विवेकानन्द ज्ञान ज्योति स्कूल",
+                290, 34
+            );
+
+            text(
+                "Kataeechhawar, Banafa, Mau (U.P)",
+                325, 26, "#d2def5"
+            );
+
+            text(
+                $("resultHeading").textContent,
+                390, 60, "#ffe2a0", "Georgia"
+            );
+
+            text(
+                $("award").textContent.toUpperCase(),
+                445, 40, "#ffe2a0"
+            );
+
+            text(
+                `${score} / 10 STARS COLLECTED`,
+                490, 28
+            );
+
+            ctx.font = "900 68px Georgia";
+            ctx.fillStyle = "#ffe4a0";
+
+            ctx.fillText(
+                $("person").value.trim(),
+                540, 570, 900
+            );
+
+            text("HAPPY NEW YEAR", 635, 42, "#ffe2a0");
+
+            text("2027", 805, 180, "#ffcf69");
+
+            text("नववर्ष की हार्दिक शुभकामनाएँ!", 880, 38);
+
+            text(
+                "हर नई कोशिश एक नई सफलता की शुरुआत है।",
+                935, 30
+            );
+
+            text(
+                "A New Year. A New Dream. A New Beginning.",
+                990, 25, "#d2def5"
+            );
+
+            return canvas;
+
+        }
+
+        /* ================= DOWNLOAD CERTIFICATE ================= */
+
+        function saveCertificate() {
+
+            if (!completed) return;
+
+            try {
+
+                const link = document.createElement("a");
+
+                link.href = card().toDataURL("image/png");
+
+                link.download =
+                    "New-Year-2027-Certificate.png";
+
+                document.body.appendChild(link);
+
+                link.click();
+
+                link.remove();
+
+                $("downloadStatus").textContent =
+                    "Check your Downloads folder.";
+
+            } catch (error) {
+
+                $("downloadStatus").textContent =
+                    "Download failed. Please try again.";
+
+            }
+
+        }
+
+        /* ================= SHARE CERTIFICATE ================= */
+
+        async function shareGreeting() {
+
+            if (!completed) return;
+
+            try {
+
+                const blob = await new Promise(resolve => {
+                    card().toBlob(resolve, "image/png");
+                });
+
+                const file = new File(
+                    [blob],
+                    "New-Year-2027-Certificate.png",
+                    { type: "image/png" }
+                );
+
+                if (
+                    navigator.canShare &&
+                    navigator.canShare({ files: [file] })
+                ) {
+
+                    await navigator.share({
+                        files: [file],
+                        title: "Happy New Year 2027"
+                    });
+
+                } else {
+
+                    saveCertificate();
+
+                    window.open(
+                        "https://wa.me/?text=" +
+                        encodeURIComponent(
+                            "Happy New Year 2027! Best wishes from Swami Vivekanand Gyan Jyoti School."
+                        ),
+                        "_blank"
+                    );
+
+                }
+
+            } catch (error) {
+
+                if (error.name !== "AbortError") {
+                    $("downloadStatus").textContent =
+                        "Sharing unavailable. Please download the certificate.";
+                }
+
+            }
+
+        }
+
+        /* ================= NEW YEAR COUNTDOWN ================= */
+
+        function countdown() {
+
+            const difference =
+                new Date("2027-01-01T00:00:00+05:30") -
+                Date.now();
+
+            if (difference <= 0) {
+
+                $("count").textContent = "Welcome to 2027!";
+                return;
+
+            }
+
+            const days = Math.floor(difference / 86400000);
+            const hours = Math.floor(difference / 3600000) % 24;
+            const minutes = Math.floor(difference / 60000) % 60;
+            const seconds = Math.floor(difference / 1000) % 60;
+
+            $("count").textContent =
+                `${days} days • ${hours}h • ${minutes}m • ${seconds}s`;
+
+        }
+
+        /* ================= CONFETTI ANIMATION ================= */
+
+        const fx = $("fx");
+        const context = fx.getContext("2d");
+
+        const particles = Array.from(
+            { length: 90 },
+            () => ({
+                x: Math.random(),
+                y: Math.random(),
+                speed: Math.random() * .003 + .001,
+                hue: Math.random() * 360
+            })
+        );
+
+        function resizeCanvas() {
+
+            fx.width = window.innerWidth;
+            fx.height = window.innerHeight;
+
+        }
+
+        function animate() {
+
+            context.clearRect(0, 0, fx.width, fx.height);
+
+            particles.forEach(p => {
+
+                p.y = (p.y + p.speed) % 1;
+
+                context.fillStyle =
+                    `hsla(${p.hue}, 85%, 70%, .7)`;
+
+                context.fillRect(
+                    p.x * fx.width,
+                    p.y * fx.height,
+                    3, 7
+                );
+
+            });
+
+            requestAnimationFrame(animate);
+
+        }
+
+        /* ================= INITIALIZATION ================= */
+
+        $("unlockButton").addEventListener(
+            "click", openInstructions
+        );
+
+        $("entryForm").addEventListener(
+            "submit", function (event) {
+
+                event.preventDefault();
+                openInstructions();
+
+            }
+        );
+
+        $("person").addEventListener(
+            "input", function () {
+
+                $("nameError").hidden = true;
+
+            }
+        );
+
+        $("downloadCertificate").addEventListener(
+            "click", saveCertificate
+        );
+
+        $("resultLogo").src = $("schoolLogo").src;
+
+        countdown();
+
+        setInterval(countdown, 1000);
+
+        window.addEventListener("resize", resizeCanvas);
+
+        resizeCanvas();
+
+        animate();
+
+    </script>
+
+</body>
+</html>
