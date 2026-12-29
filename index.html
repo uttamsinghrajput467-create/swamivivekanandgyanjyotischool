@@ -3769,5 +3769,193 @@ document.querySelectorAll('#tour-more, #gallery-more').forEach(button => {
     <p class="school-chat-contact"><a href="tel:+919415326628">विद्यालय कार्यालय को कॉल करें</a></p>
 </dialog>
 <script src="school-chat.js"></script>
+    <!-- NEW YEAR 2027 POPUP START -->
+
+<style>
+#ny2027Popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(5px);
+    z-index: 9999999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+#ny2027Popup .ny-card {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px 18px;
+    border: 2px solid #ffd700;
+    border-radius: 22px;
+    background: linear-gradient(
+        145deg, #07152f, #123d76
+    );
+    color: white;
+    text-align: center;
+    box-shadow: 0 0 35px #d4af3766;
+    animation: nyEntry 0.5s ease;
+}
+
+#ny2027Popup .ny-logo {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    border: 3px solid gold;
+    background: white;
+    object-fit: contain;
+}
+
+#ny2027Popup .ny-close {
+    position: absolute;
+    right: 12px;
+    top: 10px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: #ffffff25;
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+#ny2027Popup .ny-year {
+    font-size: 75px;
+    font-weight: 900;
+    line-height: 1.2;
+    color: #ffd700;
+    text-shadow: 0 0 20px #ffd70066;
+}
+
+#ny2027Popup .ny-play {
+    display: block;
+    margin: 18px auto 10px;
+    padding: 12px 25px;
+    background: linear-gradient(
+        90deg, #ffd700, #ffae00
+    );
+    border-radius: 30px;
+    color: #08254a;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 900;
+}
+
+#ny2027Popup .ny-skip {
+    background: transparent;
+    border: none;
+    color: #dbe7ff;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 8px;
+}
+
+@keyframes nyEntry {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+</style>
+
+<div id="ny2027Popup">
+    <div class="ny-card">
+
+        <button class="ny-close"
+            onclick="closeNY2027()">
+            ×
+        </button>
+
+        <img src="LOGO.jpeg"
+             class="ny-logo"
+             alt="School Logo">
+
+        <h3 style="font-size:18px;">
+            SWAMI VIVEKANAND GYAN JYOTI SCHOOL
+        </h3>
+
+        <h4 style="color:#ffe082;">
+            स्वामी विवेकानन्द ज्ञान ज्योति स्कूल
+        </h4>
+
+        <p style="font-size:12px;">
+            KATAICHAWAR, BANAFA - MAU (U.P)
+        </p>
+
+        <p style="color:#ffd700;
+                  margin-top:15px;
+                  font-size:23px;
+                  font-weight:bold;">
+            🎆 HAPPY NEW YEAR 🎆
+        </p>
+
+        <div class="ny-year">2027</div>
+
+        <h2 style="color:#ffe082;">
+            🌟 Catch the Stars 🌟
+        </h2>
+
+        <p style="margin-top:10px;">
+            नववर्ष के शुभ अवसर पर विद्यालय द्वारा
+            एक विशेष ऑनलाइन मनोरंजक प्रतियोगिता
+            का आयोजन।
+        </p>
+
+        <a href="newyear2027.html"
+           class="ny-play"
+           onclick="closeNY2027()">
+            🎮 Participate Now
+        </a>
+
+        <button class="ny-skip"
+                onclick="closeNY2027()">
+            Continue to Website
+        </button>
+
+    </div>
+</div>
+
+<script>
+function closeNY2027() {
+    document.getElementById(
+        "ny2027Popup"
+    ).style.display = "none";
+
+    sessionStorage.setItem(
+        "ny2027Seen", "yes"
+    );
+}
+
+window.addEventListener("load", function () {
+
+    const endDate = new Date(
+        "2027-01-11T00:00:00+05:30"
+    );
+
+    if (
+        new Date() < endDate &&
+        !sessionStorage.getItem("ny2027Seen")
+    ) {
+        setTimeout(function () {
+            document.getElementById(
+                "ny2027Popup"
+            ).style.display = "flex";
+        }, 2500);
+    }
+
+});
+</script>
+
+<!-- NEW YEAR 2027 POPUP END -->
 </body>
 </html>
