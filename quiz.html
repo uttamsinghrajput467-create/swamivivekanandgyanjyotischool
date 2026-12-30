@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Online Quiz | Swami Vivekanand Gyan Jyoti School</title>
+
+    <link rel="stylesheet" href="quiz.css">
+</head>
+
+<body>
+
+    <!-- ================= SCHOOL HEADER ================= -->
+
+    <header>
+        <div class="identity">
+
+            <img src="LOGO.jpeg"
+                 class="logo"
+                 alt="School Logo">
+
+            <div>
+                <h1>SWAMI VIVEKANAND GYAN JYOTI SCHOOL</h1>
+
+                <h2>स्वामी विवेकानन्द ज्ञान ज्योति स्कूल</h2>
+
+                <p>Kataichawar, Banafa, Mau (U.P)</p>
+            </div>
+
+        </div>
+    </header>
+
+
+    <main class="preview">
+
+        <!-- ================= PREVIEW NAVIGATION ================= -->
+
+        <nav class="previewbar">
+
+            <span>स्क्रीन प्रीव्यू</span>
+
+            <button data-screen="0">विषय</button>
+            <button data-screen="1">विद्यार्थी</button>
+            <button data-screen="2">नियम</button>
+            <button data-screen="3">प्रश्न</button>
+            <button data-screen="4">परिणाम</button>
+
+        </nav>
+
+
+        <section class="panel">
+
+            <!-- ================= SCREEN 1 : SUBJECT ================= -->
+
+            <div class="stage" id="s0">
+
+                <div class="progress">
+                    <i style="width:20%"></i>
+                </div>
+
+                <p class="eyebrow">ONLINE QUIZ</p>
+
+                <h2 class="heading">अपना विषय चुनें</h2>
+
+                <p class="sub">
+                    अपनी पसंद के विषय की प्रश्नोत्तरी में भाग लें।
+                </p>
+
+                <div class="subjectgrid" id="subjects"></div>
+
+                <div class="actions">
+
+                    <span class="meta">चरण 1 / 5</span>
+
+                    <button class="primary" data-screen="1">
+                        आगे बढ़ें →
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= SCREEN 2 : STUDENT DETAILS ================= -->
+
+            <div class="stage" id="s1">
+
+                <div class="progress">
+                    <i style="width:40%"></i>
+                </div>
+
+                <p class="eyebrow">STUDENT DETAILS</p>
+
+                <h2 class="heading">विद्यार्थी की जानकारी</h2>
+
+                <p class="sub">
+                    प्रमाणपत्र के लिए अपना सही नाम और कक्षा भरें।
+                </p>
+
+                <div class="selectedsubject">
+                    चयनित विषय:
+                    <span class="subjectname">गणित</span>
+                </div>
+
+                <div class="fieldrow">
+
+                    <div>
+
+                        <label class="label" for="name">
+                            विद्यार्थी का पूरा नाम
+                        </label>
+
+                        <input type="text"
+                               id="name"
+                               placeholder="अपना नाम दर्ज करें"
+                               autocomplete="name">
+
+                    </div>
+
+                    <div>
+
+                        <label class="label" for="class">
+                            अपनी कक्षा चुनें
+                        </label>
+
+                        <select id="class"></select>
+
+                    </div>
+
+                </div>
+
+                <div class="actions">
+
+                    <button class="secondary" data-screen="0">
+                        ← वापस
+                    </button>
+
+                    <button class="primary" id="student-next">
+                        आगे बढ़ें →
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= SCREEN 3 : RULES ================= -->
+
+            <div class="stage" id="s2">
+
+                <div class="progress">
+                    <i style="width:60%"></i>
+                </div>
+
+                <p class="eyebrow">TERMS &amp; INSTRUCTIONS</p>
+
+                <h2 class="heading">नियम एवं निर्देश</h2>
+
+                <p class="sub">
+                    प्रश्नोत्तरी प्रारंभ करने से पहले सभी निर्देश
+                    ध्यानपूर्वक पढ़ें।
+                </p>
+
+                <div class="rulebox">
+
+                    <ol>
+
+                        <li>
+                            सभी प्रश्नों के उत्तर स्वयं दें।
+                            किसी अन्य व्यक्ति, पुस्तक या इंटरनेट
+                            की सहायता न लें।
+                        </li>
+
+                        <li>
+                            प्रत्येक प्रश्न के चार विकल्पों में से
+                            केवल एक विकल्प सही होगा।
+                        </li>
+
+                        <li>
+                            प्रश्न की कठिनाई के अनुसार उत्तर देने
+                            के लिए 5 से 15 सेकंड का समय मिलेगा।
+                        </li>
+
+                        <li>
+                            समय समाप्त होने पर अगला प्रश्न स्वतः
+                            खुलेगा। उत्तर देने के बाद समय समाप्त
+                            होने से पहले भी आगे बढ़ सकते हैं।
+                        </li>
+
+                        <li>
+                            प्रश्नोत्तरी पूर्ण होने के बाद परिणाम
+                            एवं प्रमाणपत्र उपलब्ध होंगे।
+                        </li>
+
+                    </ol>
+
+                </div>
+
+                <label class="label">
+                    प्रश्नों की संख्या चुनें
+                </label>
+
+                <div class="counts" id="counts"></div>
+
+                <label class="notice"
+                       style="display:flex; align-items:center; gap:8px;">
+
+                    <input type="checkbox"
+                           id="agree"
+                           style="width:auto;">
+
+                    मैंने सभी नियम पढ़ लिए हैं और उनका पालन
+                    करूँगा/करूँगी।
+
+                </label>
+
+                <div class="actions">
+
+                    <button class="secondary" data-screen="1">
+                        ← वापस
+                    </button>
+
+                    <button class="primary"
+                            id="start"
+                            data-screen="3"
+                            disabled>
+
+                        Quiz शुरू करें →
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= SCREEN 4 : QUIZ ================= -->
+
+            <div class="stage" id="s3">
+
+                <div class="progress">
+                    <i style="width:75%"></i>
+                </div>
+
+                <div class="quiztop">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            Quiz ·
+                            <span class="subjectname">गणित</span>
+                        </p>
+
+                        <b>
+                            प्रश्न 1 /
+                            <span id="total">20</span>
+                        </b>
+
+                    </div>
+
+                    <div class="time">
+                        ◷ <span id="clock">12</span> सेकंड
+                    </div>
+
+                </div>
+
+                <div class="qtext">
+
+                    किसी संख्या का 25% = 15 है,
+                    तो उस संख्या का 40% कितना होगा?
+
+                </div>
+
+                <button class="audio" id="listen-question">
+
+                    🔊 प्रश्न और विकल्प सुनें
+
+                </button>
+
+                <div class="opts" style="margin-top:13px;">
+
+                    <button class="opt" data-option="true">
+                        <b>A</b> 20
+                    </button>
+
+                    <button class="opt" data-option="true">
+                        <b>B</b> 24
+                    </button>
+
+                    <button class="opt" data-option="true">
+                        <b>C</b> 25
+                    </button>
+
+                    <button class="opt" data-option="true">
+                        <b>D</b> 30
+                    </button>
+
+                </div>
+
+                <div class="actions">
+
+                    <span class="meta">
+                        नमूना प्रश्न
+                    </span>
+
+                    <button class="primary" data-screen="4">
+                        अगला →
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= SCREEN 5 : RESULT ================= -->
+
+            <div class="stage" id="s4">
+
+                <div class="progress">
+                    <i style="width:100%"></i>
+                </div>
+
+                <p class="eyebrow">QUIZ RESULT</p>
+
+                <h2 class="heading">
+                    उत्कृष्ट प्रदर्शन!
+                </h2>
+
+                <p class="sub">
+
+                    <span id="resultname">विद्यार्थी</span>
+
+                    · कक्षा <span id="resultclass">8</span>
+
+                    · <span class="subjectname">गणित</span>
+
+                </p>
+
+                <div class="scoreline">
+
+                    <div class="ring">
+
+                        <div>
+
+                            <strong>85%</strong>
+                            <small>प्राप्तांक</small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="stats">
+
+                        <div class="stat">
+
+                            <strong>17/20</strong>
+                            <small>कुल अंक</small>
+
+                        </div>
+
+                        <div class="stat">
+
+                            <strong style="color:#2e795c;">
+                                17
+                            </strong>
+
+                            <small>सही उत्तर</small>
+
+                        </div>
+
+                        <div class="stat">
+
+                            <strong style="color:#a54a3a;">
+                                3
+                            </strong>
+
+                            <small>गलत / छूटे</small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= CERTIFICATE ================= -->
+
+                <div class="certificate">
+
+                    <div>
+
+                        <b>उत्कृष्टता प्रमाणपत्र</b>
+
+                        <span>
+                            नमूना क्रमांक: SVGJS-QZ-0001
+                        </span>
+
+                    </div>
+
+                    <a class="certbtn"
+                       href="quiz-assets/sample-certificate.png"
+                       download="Quiz-Certificate.png">
+
+                        नमूना प्रमाणपत्र ↓
+
+                    </a>
+
+                </div>
+
+                <div class="actions">
+
+                    <button class="secondary" data-screen="0">
+
+                        पुनः Quiz में भाग लें
+
+
+                    </button>
+
+                </div>
+
+                <p class="notice">
+                    यह नमूना परिणाम है।
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= BACK TO WEBSITE ================= -->
+
+        <div class="back-website-area">
+
+            <a class="back-website-btn"
+               href="https://www.swamivivekanandgyanjyotischool.in/">
+
+                ← Back to Website
+
+            </a>
+
+        </div>
+
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer class="foot">
+
+            <a href="https://www.swamivivekanandgyanjyotischool.in/">
+
+                www.swamivivekanandgyanjyotischool.in
+
+            </a>
+
+        </footer>
+
+    </main>
+
+
+    <!-- ================= JAVASCRIPT CONNECTION ================= -->
+
+    <script src="quiz.js" defer></script>
+
+</body>
+
+</html>

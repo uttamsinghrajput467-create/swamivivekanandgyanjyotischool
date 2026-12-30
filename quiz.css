@@ -1,0 +1,897 @@
+/* ================= 1. GLOBAL STYLE ================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #edf2f8;
+    color: #162e4d;
+    font-family: "Noto Sans Devanagari", Arial, sans-serif;
+    line-height: 1.5;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* ================= 2. SCHOOL HEADER ================= */
+
+header {
+    background: #103866;
+    color: white;
+    border-bottom: 4px solid #d6ad58;
+    padding: 19px 20px;
+}
+
+.identity {
+    max-width: 1050px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.logo {
+    width: 92px;
+    height: 92px;
+    border: 3px solid #e6c36e;
+    border-radius: 50%;
+    background: white;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.identity h1 {
+    font-size: 26px;
+    line-height: 1.2;
+    margin: 0 0 5px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+}
+
+.identity h2 {
+    color: #ffe3a0;
+    font-size: 21px;
+    margin: 0;
+    font-weight: 700;
+}
+
+.identity p {
+    margin: 3px 0 0;
+    font-size: 14px;
+    color: #e1eaf5;
+}
+
+
+/* ================= 3. MAIN CONTAINER ================= */
+
+.preview {
+    max-width: 1050px;
+    margin: 16px auto 0;
+    padding: 0 18px;
+}
+
+.previewbar {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.previewbar button {
+    border: 1px solid #d2dce9;
+    background: white;
+    color: #345576;
+    border-radius: 7px;
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+.previewbar button.active {
+    background: #103866;
+    color: white;
+    border-color: #103866;
+}
+
+.previewbar span {
+    font-size: 12px;
+    color: #6a7787;
+    margin-right: 7px;
+}
+
+.panel {
+    background: white;
+    max-width: 820px;
+    margin: 0 auto 20px;
+    padding: 25px 34px 27px;
+    border: 1px solid #dce4ef;
+    border-radius: 17px;
+    box-shadow: 0 9px 32px rgba(25, 58, 98, 0.08);
+    min-height: 405px;
+}
+
+
+/* ================= 4. SCREEN DESIGN ================= */
+
+.stage {
+    display: none;
+}
+
+.stage.active {
+    display: block;
+    animation: fadeIn 0.35s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.eyebrow {
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 1.4px;
+    color: #aa7526;
+    text-transform: uppercase;
+    margin: 0 0 5px;
+}
+
+.heading {
+    font-size: 28px;
+    margin: 0 0 3px;
+    line-height: 1.3;
+}
+
+.sub {
+    font-size: 14px;
+    color: #60738a;
+    margin: 0 0 20px;
+}
+
+.progress {
+    height: 5px;
+    background: #e5eaf1;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.progress i {
+    display: block;
+    background: #d4a54e;
+    height: 100%;
+    border-radius: 6px;
+}
+
+
+/* ================= 5. SUBJECT SELECTION ================= */
+
+.subjectgrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.subject {
+    padding: 14px 12px;
+    text-align: left;
+    border: 1px solid #d5dfeb;
+    border-radius: 11px;
+    background: white;
+    color: #173c68;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 73px;
+    transition: 0.25s;
+}
+
+.subject:hover,
+.subject.selected {
+    border-color: #b68a42;
+    background: #fff8e9;
+}
+
+.ico {
+    font-size: 25px;
+    background: #e9f0f9;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    flex-shrink: 0;
+}
+
+.subject b {
+    display: block;
+    font-size: 16px;
+}
+
+.subject small {
+    display: block;
+    color: #65788c;
+    font-size: 11px;
+}
+
+
+/* ================= 6. STUDENT DETAILS ================= */
+
+.label {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    margin: 10px 0 5px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #c7d5e3;
+    border-radius: 8px;
+    background: white;
+    color: #183a60;
+}
+
+input:focus, select:focus {
+    outline: 2px solid #b4cff0;
+    border-color: #35659e;
+}
+
+.fieldrow {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 14px;
+}
+
+.selectedsubject {
+    padding: 10px 14px;
+    background: #eaf2fa;
+    border-radius: 8px;
+    font-weight: 600;
+    margin: 15px 0;
+    color: #244d78;
+}
+
+
+/* ================= 7. NAVIGATION BUTTONS ================= */
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 23px;
+}
+
+.primary, .secondary {
+    border-radius: 8px;
+    padding: 11px 24px;
+    font-weight: 700;
+    border: none;
+    transition: 0.25s;
+}
+
+.primary {
+    background: #123e70;
+    color: white;
+}
+
+.primary:hover {
+    background: #092e55;
+}
+
+.primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.secondary {
+    background: #edf2f8;
+    color: #365776;
+}
+
+.secondary:hover {
+    background: #dce7f3;
+}
+
+
+/* ================= 8. RULES AND INSTRUCTIONS ================= */
+
+.rulebox {
+    background: #f5f8fc;
+    border: 1px solid #d8e4f0;
+    border-left: 4px solid #bf9346;
+    border-radius: 9px;
+    padding: 10px 15px;
+    margin-bottom: 13px;
+    color: #263f5b;
+    font-size: 14px;
+}
+
+.rulebox ol {
+    margin: 0;
+    padding-left: 22px;
+}
+
+.rulebox li {
+    padding: 5px 0;
+}
+
+
+/* ================= 9. QUESTION COUNT ================= */
+
+.counts {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.counts button {
+    background: white;
+    border: 1px solid #cdd9e7;
+    border-radius: 7px;
+    padding: 8px 16px;
+    color: #284762;
+    font-weight: 700;
+}
+
+.counts button.on {
+    background: #153f6d;
+    color: white;
+    border-color: #153f6d;
+}
+
+
+/* ================= 10. QUIZ AND TIMER ================= */
+
+.quiztop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.time {
+    border-radius: 8px;
+    background: #fff0d4;
+    color: #935c10;
+    font-weight: 800;
+    padding: 7px 13px;
+}
+
+.qtext {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 12px 0 17px;
+}
+
+.opts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.opt {
+    padding: 13px;
+    border: 1px solid #d0dceb;
+    border-radius: 9px;
+    background: white;
+    color: #203e5d;
+    text-align: left;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+.opt:hover {
+    background: #f1f6fc;
+}
+
+.opt.on {
+    background: #e7f1ff;
+    border-color: #315c9a;
+}
+
+.opt b {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    background: #eef3f9;
+    border-radius: 6px;
+    margin-right: 9px;
+}
+
+
+/* ================= 11. QUESTION VOICE ================= */
+
+.audio {
+    background: #ecf3fb;
+    color: #234c78;
+    border: none;
+    border-radius: 7px;
+    padding: 7px 12px;
+    font-size: 13px;
+}
+
+.meta {
+    font-size: 13px;
+    color: #65788c;
+}
+
+
+/* ================= 12. RESULT SCREEN ================= */
+
+.scoreline {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    padding: 10px 0;
+}
+
+.ring {
+    height: 116px;
+    width: 116px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #2e795c 85%,
+        #e7edf4 0
+    );
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.ring > div {
+    background: white;
+    border-radius: 50%;
+    width: 98px;
+    height: 98px;
+    display: grid;
+    place-items: center;
+    align-content: center;
+}
+
+.ring strong {
+    font-size: 30px;
+    line-height: 1;
+}
+
+.ring small {
+    font-size: 12px;
+    color: #60738a;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    flex: 1;
+}
+
+.stat {
+    background: #f1f5fa;
+    padding: 13px;
+    text-align: center;
+    border-radius: 9px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 23px;
+}
+
+.stat small {
+    color: #60738a;
+    font-weight: 600;
+}
+
+
+/* ================= 13. CERTIFICATE ================= */
+
+.certificate {
+    background: #fff8e9;
+    border: 1px solid #e7ce96;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.certificate b {
+    display: block;
+}
+
+.certificate span {
+    font-size: 12px;
+    color: #785f35;
+}
+
+.certbtn {
+    background: #9e732e;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.certbtn:hover {
+    background: #805a21;
+}
+
+
+/* ================= 14. BACK TO WEBSITE ================= */
+
+.back-website-area {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 26px 0 16px;
+}
+
+.back-website-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background: #123e70;
+    color: white;
+    border: 2px solid #d6ad58;
+    border-radius: 9px;
+    padding: 11px 24px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(16, 56, 102, 0.15);
+    transition: 0.25s;
+}
+
+.back-website-btn:hover {
+    background: #0b2b4e;
+}
+
+
+/* ================= 15. FOOTER ================= */
+
+.foot {
+    text-align: center;
+    color: #60738a;
+    font-size: 12px;
+    padding: 0 0 16px;
+}
+
+.foot a {
+    color: #244d78;
+    overflow-wrap: anywhere;
+}
+
+.notice {
+    font-size: 12px;
+    color: #65788c;
+    margin-top: 11px;
+}
+
+
+/* ================= 16. MOBILE RESPONSIVE ================= */
+
+@media (max-width: 650px) {
+
+    header {
+        padding: 14px 10px;
+    }
+
+    .identity {
+        gap: 10px;
+    }
+
+    .logo {
+        width: 65px;
+        height: 65px;
+    }
+
+    .identity h1 {
+        font-size: 15px;
+    }
+
+    .identity h2 {
+        font-size: 14px;
+    }
+
+    .identity p {
+        font-size: 11px;
+    }
+
+    .preview {
+        padding: 0 10px;
+    }
+
+    .previewbar span {
+        width: 100%;
+        text-align: center;
+    }
+
+    .panel {
+        padding: 19px 16px;
+        min-height: 0;
+    }
+
+    .heading {
+        font-size: 24px;
+    }
+
+    .subjectgrid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .subject {
+        padding: 10px 6px;
+        gap: 7px;
+    }
+
+    .ico {
+        width: 32px;
+        height: 32px;
+        font-size: 19px;
+    }
+
+    .subject b {
+        font-size: 14px;
+    }
+
+    .opts, .fieldrow {
+        grid-template-columns: 1fr;
+    }
+
+    .qtext {
+        font-size: 19px;
+    }
+
+    .scoreline {
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .stats {
+        min-width: 100%;
+    }
+
+    .certificate {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .actions button {
+        padding: 10px 15px;
+    }
+
+}
+/* Hide website footer link */
+
+.foot {
+    display: none !important;
+}
+/* ================= SELECTED SUBJECT ================= */
+
+.subject.selected {
+
+    background: #16803d;
+
+    border: 1px solid #15803d;
+
+    color: white;
+
+    box-shadow: 0 4px 12px rgba(22, 128, 61, 0.25);
+
+}
+
+.subject.selected b,
+.subject.selected small {
+
+    color: white;
+
+}
+
+.subject.selected .ico {
+
+    background: rgba(255, 255, 255, 0.20);
+
+    color: white;
+
+}
+/* ================= RESPONSIVE CERTIFICATE PREVIEW ================= */
+
+dialog.certificate-preview[open] {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 12px;
+
+    position: fixed;
+
+    inset: 0;
+
+    margin: auto;
+
+    width: min(95vw, 1100px);
+
+    max-height: calc(100vh - 24px);
+
+    max-height: calc(100dvh - 24px);
+
+    padding: 18px;
+
+    border: 2px solid #d6ad58;
+
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+
+}
+
+
+/* Certificate heading */
+
+.certificate-preview h2 {
+
+    font-size: clamp(16px, 3vw, 24px);
+
+    color: #103866;
+
+    margin: 0;
+
+    padding: 0 35px;
+
+    flex-shrink: 0;
+
+}
+
+
+/* Certificate automatically fits the screen */
+
+.certificate-preview img {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    max-width: 100%;
+
+    max-height: calc(100vh - 150px);
+
+    max-height: calc(100dvh - 150px);
+
+    min-height: 0;
+
+    object-fit: contain;
+
+    flex-shrink: 1;
+
+    border: none;
+
+}
+
+
+/* Download button inside same preview */
+
+.certificate-download-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #103866;
+
+    color: #ffffff;
+
+    border: 2px solid #d6ad58;
+
+    padding: 10px 24px;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    font-weight: 700;
+
+    font-size: 15px;
+
+    margin: 0;
+
+    flex-shrink: 0;
+
+}
+
+
+.certificate-download-btn[hidden] {
+
+    display: none !important;
+
+}
+
+
+/* Mobile device settings */
+
+@media (max-width: 600px) {
+
+    dialog.certificate-preview[open] {
+
+        width: 96vw;
+
+        padding: 12px;
+
+        gap: 10px;
+
+    }
+
+    .certificate-download-btn {
+
+        padding: 10px 16px;
+
+        font-size: 13px;
+
+    }
+
+}
+/* ================= REATTEMPT QUIZ BUTTON ================= */
+
+#s4 .actions .secondary {
+
+    background: #16803d;
+
+    color: #ffffff;
+
+    border: 1px solid #15803d;
+
+    border-radius: 8px;
+
+    font-weight: 700;
+
+    padding: 12px 24px;
+
+    box-shadow: 0 4px 10px rgba(22, 128, 61, 0.20);
+
+    transition: 0.25s;
+
+}
+
+#s4 .actions .secondary:hover {
+
+    background: #11652e;
+
+}
