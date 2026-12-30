@@ -3963,6 +3963,7 @@ window.addEventListener("load", function () {
 </script>
 
 <!-- NEW YEAR 2027 POPUP END -->
+
     
 <!-- ========== NEW YEAR CELEBRATION START ========== -->
 
@@ -3994,8 +3995,8 @@ window.addEventListener("load", function () {
     justify-content: center;
 
     box-shadow:
-        0 0 12px rgba(218,165,32,.45),
-        0 4px 12px rgba(0,0,0,.3),
+        0 0 12px #d4af3770,
+        0 4px 12px #00000045,
         inset 0 0 0 2px #ffffff25;
 
     animation: celebrationPulse 2.2s ease-in-out infinite;
@@ -4060,17 +4061,30 @@ window.addEventListener("load", function () {
     z-index: 99999;
 }
 
+
+/* MOBILE DESIGN */
+
 @media (max-width: 600px) {
 
     #celebrationBtn {
-        width: 54px;
-        height: 54px;
+        width: 62px;
+        height: 62px;
         left: 15px;
         bottom: 20px;
     }
 
     .celebrationYear {
-        font-size: 18px;
+        font-size: 21px;
+        line-height: 25px;
+    }
+
+    .celebrationStars {
+        font-size: 12px;
+        line-height: 14px;
+    }
+
+    .celebrationLine {
+        width: 30px;
     }
 
 }
@@ -4120,6 +4134,7 @@ function schoolCelebration() {
 
     const W = window.innerWidth;
     const H = window.innerHeight;
+
     const dpr = window.devicePixelRatio || 1;
 
     canvas.width = W * dpr;
@@ -4144,11 +4159,32 @@ function schoolCelebration() {
 
     const textCtx = textCanvas.getContext("2d");
 
-    const fontSize = Math.min(
-        W * .27,
-        H * .30,
-        240
-    );
+
+    /* RESPONSIVE 2027 SIZE */
+
+    let fontSize;
+
+    if (W <= 600) {
+
+        textCtx.font = "900 100px Arial";
+
+        const textWidth =
+            textCtx.measureText("2027").width;
+
+        fontSize = Math.min(
+            (W * .90 / textWidth) * 100,
+            H * .34
+        );
+
+    } else {
+
+        fontSize = Math.min(
+            W * .27,
+            H * .30,
+            240
+        );
+
+    }
 
     textCtx.font = `900 ${fontSize}px Arial`;
 
@@ -4294,7 +4330,6 @@ function schoolCelebration() {
         balloons.forEach(b => {
 
             let x, y;
-
             let opacity = 1;
 
             if (reducedMotion) {
@@ -4346,7 +4381,6 @@ function schoolCelebration() {
 
         });
 
-
         if (time < (reducedMotion ? 2.5 : 10.5)) {
 
             celebrationFrame =
@@ -4368,6 +4402,7 @@ function schoolCelebration() {
 </script>
 
 <!-- ========== NEW YEAR CELEBRATION END ========== -->
+
 
 </body>
 </html>
